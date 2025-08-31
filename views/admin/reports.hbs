@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Reports</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/vendor/aos/aos.css">
+    <script src="/vendor/jquery/jquery.js"></script>
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+    <body>
+    <div class="main">
+       <div class="side-bar">
+            <div class="bar-hd-con">
+                <div class="bar-hd">
+                    <h4>Admin</h4>
+                    <h4>Platform</h4>
+                </div>
+            </div>
+            <div class="bar-body">
+                <nav>
+                    <ul>
+                        <li><span class="nav-icon fa fa-dashboard"></span><a href="/a/dashboard">Dashboard</a></li>
+                        <li class="active"><span class="nav-icon fa fa-newspaper-o"></span><a href="/a/reports">Reports</a></li>
+                        <li><span class="nav-icon fa fa-sign-out"></span><a href="/">Log out</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="main-header w100">
+                <div class="container">
+                    <div class="row space-items">
+                        <div>              
+                            <span id="user_name">...</span>
+                            <h3>Reports</h3>
+                        </div>
+                        <div class=" flex d-row col-md-6 header-s-b">
+                            <div class="search-bar-container">
+                                <div class="search-bar">
+                                    <input type="text" placeholder="Search report">
+                                    <button>
+                                        <span class="fa fa-search"></span>
+                                    </button>
+                                </div>
+                                <div class="search-results hidden">                
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-body">
+                <div class="container">
+                    <br>
+                  <br><br>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Code</th>
+                                <th scope="col">Created By</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Attachment</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-tbody">
+                            
+                        </tbody>
+                        
+                    </table>
+                    <div id="no-report" class="w100 flex d-col center-items hidden tertiary-color" style="height:50vh;">
+                        <p>No report added</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay flex center-items hidden" id="delete-modal">
+            <div class="overlay-content" style="width:35%">
+                <h5 class="heading text-center">Delete report</h5>
+                <p class="text-center">Warning all information will be deleted permanently</p>
+
+                <br><br>
+                <div class="flex d-row w100" style="justify-content: end;">
+                    <button type="submit" class=" btn btn-danger" style="margin-right: 15px;" id="modal-delete">Delete</button>
+                    <button type="button" class="btn btn-outline-success " id="modal-cancel">Cancel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+   
+    <script src="/vendor/bootstrap/js/bootstrap.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
+    <script src="/js/lamejs.js"></script>
+    <script src="/js/getACookies.js"></script>  
+    <script src="/js/main.js"></script>
+    <script src="/js/adminInformation.js"></script>
+    <script src="/js/handleSearch.js"></script>
+
+</body>
+</html>

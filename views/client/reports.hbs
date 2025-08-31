@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whistler Reports</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/vendor/aos/aos.css">
+    <script src="/vendor/jquery/jquery.js"></script>
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+    <body>
+    <div class="main">
+        <div class="side-bar">
+            <div class="bar-hd-con">
+                <div class="bar-hd">
+                    <h4>Whistle Blower</h4>
+                    <h4>Platform</h4>
+                </div>
+            </div>
+            <div class="bar-body">
+                <nav>
+                    <ul>
+                        <li><span class="nav-icon fa fa-dashboard"></span><a href="/c/dashboard?id={{id}}">Dashboard</a></li>
+                        <li class="active"><span class="nav-icon fa fa-newspaper-o"></span><a href="/c/reports?id={{id}}">Reports</a></li>
+                        <li><span class="nav-icon fa fa-sign-out"></span><a href="/">Log out</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="main-header w100">
+                <div class="container">
+                    <div class="row space-items">
+                        <div>              
+                            <span id="user_name">...</span>
+                            <h3>Reports</h3>
+                        </div>
+                        <div class=" flex d-row col-md-6 header-s-b">
+                            <div class="search-bar-container">
+                                <div class="search-bar">
+                                    <input type="text" placeholder="Search report">
+                                    <button>
+                                        <span class="fa fa-search"></span>
+                                    </button>
+                                </div>
+                                <div class="search-results hidden">                
+                                </div>
+                            </div>
+                            
+                            <div class="">
+                                <button class="wb-btn primary-color tertiary-text ar" onclick="openOverlay();">
+                                    <span class="fa fa-plus"></span>
+                                    Add Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-body">
+                <div class="container">
+                    <br>
+                  <br><br>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Code</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Attachment</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-tbody">
+                            
+                        </tbody>
+                        
+                    </table>
+                    <div id="no-report" class="w100 flex d-col center-items hidden tertiary-color" style="height:50vh;">
+                            <p>No report added</p>
+                            <button class="wb-btn primary-color tertiary-text ar" onclick="openOverlay();">
+                                <span class="fa fa-plus"></span>
+                                Add Report
+                            </button>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay flex center-items hidden" id="add-report-overlay">
+            <div class="overlay-content" style="width:80%; height: 80vh;">
+                <div class="tabs flex d-row 'w100">
+                    <div class="tab-container">
+                        <button class="tab-button" onclick="openTab(event, 'tab1')">Audio Based</button>
+                        <button class="tab-button" onclick="openTab(event, 'tab2')">Video/Photo Based</button>
+                        <button class="tab-button" onclick="openTab(event, 'tab3')">Text Based</button>
+                    </div>
+                    <div class="tab-content-h w100" >
+                        <div id="tab1" class="tab-content">
+                              <div class="audio-con w100 flex d-col center-items">
+                                <div class="aud flex d-col">
+                                    <div class="aud-btn w100 flex center-items">
+                                        <button class="mic-toggle" id="mic">
+                                            <span class="bi bi-play-fill"></span>
+                                        </button>
+                                    </div>
+                                    <audio class="playback" controls></audio>
+                                </div>
+                            </div>
+                            <form action="" class="report-form" id="audio-form">
+                                <div class="inputBox">
+                                    <input type="file" name="pre_audio" id="audio_file">
+                                    <span>Upload File</span>
+                                </div>
+                                <div class="inputBox">
+                                    <input type="text" name="title" required= "true">
+                                    <span>Title</span>
+                                </div>
+                                <div class="inputBox">
+                                    <textarea type="text" name="description" required= "true"></textarea>
+                                    <span>Description</span>
+                                </div>
+                                <div class="flex w100 space-items">
+                                    <div class="inputBox">
+                                        <select name="department" id="department">
+                                            <option value="Tax Department" selected>Tax Department</option>
+                                            <option value="Customs">Customs</option>
+                                            <option value="Excise">Excise</option>
+                                        </select>
+                                    </div>
+                                    <div class="inputBox">
+                                        <select name="category" id="category">
+                                            <option value="Bribery" selected>Bribery</option>
+                                            <option value="Extortion">Extortion</option>
+                                            <option value="Embezzlement">Embezzlement</option>
+                                            <option value="Fraud">Fraud</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                         <br>
+                                <div class="inputBox">
+                                    <input type="text" name="location" required= "true">
+                                    <span>Location</span>
+                                </div>
+                                <div class="flex d-row w100 space-items" style="margin: unset !important; padding:unset !important;">
+                                    <div class="inputBox" style="width: 45%;">
+                                        <input type="date" name="date" required>
+                                        <span>Date of Incident</span>
+                                    </div>
+                                     <div class="inputBox" style="width: 45%;">
+                                        <input type="time" name="time" required>
+                                        <span>Time of Incident</span>
+
+                                    </div>
+                                </div>
+                                <label for="">Stay anonymous?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadios1" value="yes" checked>
+                                    <label class="form-check-label" for="gridRadios1">Yes</label>
+                                </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadio1" value="no">
+                                    <label class="form-check-label" for="gridRadios1">No</label>
+                                </div>
+                                <br><br>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <div class="alert alert-success f-alert hidden rs"  role="alert">
+                                        Report Saved successfully
+                                    </div>
+                                     <div class="alert alert-danger f-alert hidden re"  role="alert">
+                                        An error occured.
+                                    </div>
+                                </div>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <button type="submit" class=" btn primary-color tertiary-text" style="margin-right: 15px;">Save Report</button>
+                                    <button type="button" class="btn btn-outline-success " onclick="closeOverlay();">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="tab2" class="tab-content">
+                            <div class="upload-zone w100 flex center-items" >
+                                <div class="drag-zone" id="drag-zone">
+                                    <div class="w100 flex center-items d-col drag-con">
+                                        <span class="bi bi-cloud-arrow-up-fill"></span>
+                                        <p>
+                                            Drag and Drop Video or media file here.
+                                        </p>
+                                    </div>
+                                    <div class="dragging hidden">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <br><br>
+                            <form action="" class="report-form" id="media-form">
+                                <div class="inputBox">
+                                    <input type="text" name="title" required= "true">
+                                    <span>Title</span>
+                                </div>
+                                <div class="inputBox">
+                                    <textarea type="text" name="description" required= "true"></textarea>
+                                    <span>Description</span>
+                                </div>
+                                <div class="flex w100 space-items">
+                                    <div class="inputBox">
+                                        <select name="department" id="department_media">
+                                            <option value="Tax Department" selected>Tax Department</option>
+                                            <option value="Customs">Customs</option>
+                                            <option value="Excise">Excise</option>
+                                        </select>
+                                    </div>
+                                    <div class="inputBox">
+                                        <select name="category" id="category">
+                                            <option value="Bribery" selected>Bribery</option>
+                                            <option value="Extortion">Extortion</option>
+                                            <option value="Embezzlement">Embezzlement</option>
+                                            <option value="Fraud">Fraud</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="inputBox">
+                                    <input type="text" name="location" required= "true">
+                                    <span>Location</span>
+                                </div>
+                                <div class="flex d-row w100 space-items" style="margin: unset !important; padding:unset !important;">
+                                    <div class="inputBox" style="width: 45%;">
+                                        <input type="date" name="date" required>
+                                        <span>Date of Incident</span>
+                                    </div>
+                                     <div class="inputBox" style="width: 45%;">
+                                        <input type="time" name="time" required>
+                                        <span>Time of Incident</span>
+
+                                    </div>
+                                </div>
+                                <label for="">Stay anonymous?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadios1" value="yes" checked>
+                                    <label class="form-check-label" for="gridRadios1">Yes</label>
+                                </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadio1" value="no">
+                                    <label class="form-check-label" for="gridRadios1">No</label>
+                                </div>
+                                <br><br>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <div class="alert alert-success f-alert hidden rs"  role="alert">
+                                        Report Saved successfully
+                                    </div>
+                                     <div class="alert alert-danger f-alert hidden re"  role="alert">
+                                        An error occured.
+                                    </div>
+                                </div>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <button type="submit" class=" btn primary-color tertiary-text" style="margin-right: 15px;">Save Report</button>
+                                    <button type="button" class="btn btn-outline-success " onclick="closeOverlay();">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="tab3" class="tab-content">
+                          <form action="" class="report-form" id="text-form">
+                                <h5 class="heading">No Media Attachment</h5>
+                                <div class="inputBox">
+                                    <input type="text" name="title" required= "true">
+                                    <span>Title</span>
+                                </div>
+                                <div class="inputBox">
+                                    <textarea type="text" name="description" required= "true"></textarea>
+                                    <span>Description</span>
+                                </div>
+                                <div class="flex w100 space-items">
+                                    <div class="inputBox">
+                                        <select name="department" id="department_text">
+                                            <option value="Tax Department" selected>Tax Department</option>
+                                            <option value="Customs">Customs</option>
+                                            <option value="Excise">Excise</option>
+                                            
+                                        </select>
+                                    </div>
+                                    <div class="inputBox">
+                                        <select name="category" id="category">
+                                            <option value="Bribery" selected>Bribery</option>
+                                            <option value="Extortion">Extortion</option>
+                                            <option value="Embezzlement">Embezzlement</option>
+                                            <option value="Fraud">Fraud</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="inputBox">
+                                    <input type="text" name="location" required= "true">
+                                    <span>Location</span>
+                                </div>
+                                <div class="flex d-row w100 space-items" style="margin: unset !important; padding:unset !important;">
+                                    <div class="inputBox" style="width: 45%;">
+                                        <input type="date" name="date" required>
+                                        <span>Date of Incident</span>
+                                    </div>
+                                     <div class="inputBox" style="width: 45%;">
+                                        <input type="time" name="time" required>
+                                        <span>Time of Incident</span>
+
+                                    </div>
+                                </div>
+                                <label for="">Stay anonymous?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadios1" value="yes" checked>
+                                    <label class="form-check-label" for="gridRadios1">Yes</label>
+                                </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="isanon" id="gridRadio1" value="no">
+                                    <label class="form-check-label" for="gridRadios1">No</label>
+                                </div>
+                                <br><br>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <div class="alert alert-success f-alert hidden rs"  role="alert">
+                                        Report Saved successfully
+                                    </div>
+                                     <div class="alert alert-danger f-alert hidden re"  role="alert">
+                                        An error occured.
+                                    </div>
+                                </div>
+                                <div class="flex d-row w100" style="justify-content: end;">
+                                    <button type="submit" class=" btn primary-color tertiary-text" style="margin-right: 15px;">Save Report</button>
+                                    <button type="button" class="btn btn-outline-success " onclick="closeOverlay();">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay flex center-items hidden" id="delete-modal">
+            <div class="overlay-content" style="width:35%">
+                <h5 class="heading text-center">Delete report</h5>
+                <p class="text-center">Warning all information will be deleted permanently</p>
+
+                <br><br>
+                <div class="flex d-row w100" style="justify-content: end;">
+                    <button type="submit" class=" btn btn-danger" style="margin-right: 15px;" id="modal-delete">Delete</button>
+                    <button type="button" class="btn btn-outline-success " id="modal-cancel">Cancel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+   
+    <script src="/vendor/bootstrap/js/bootstrap.js"></script>
+    <script src="/js/lamejs.js"></script>
+    <script src="/js/getCookies.js"></script>  
+    <script src="/js/main.js"></script>
+    <script src="/js/clientInformation.js"></script>
+    <script src="/js/handleSearch.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/vendor/aos/aos.css">
+    <script src="/vendor/jquery/jquery.js"></script>
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="main">
+        <div class="side-bar">
+            <div class="bar-hd-con">
+                <div class="bar-hd">
+                    <h4>Admin</h4>
+                    <h4>Platform</h4>
+                </div>
+            </div>
+            <div class="bar-body">
+                <nav>
+                    <ul>
+                        <li class="active"><span class="nav-icon fa fa-dashboard"></span><a href="/c/dashboard">Dashboard</a></li>
+                        <li><span class="nav-icon fa fa-newspaper-o"></span><a href="/a/reports">Reports</a></li>
+                        <li><span class="nav-icon fa fa-sign-out"></span><a href="/">Log out</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="main-header w100">
+                <div class="container">
+                    <span id="name"></span>
+                    <h3>Dashboard</h3>
+                </div>
+            </div>
+            <div class="main-body">
+                <div class="container">
+                    <br>
+                    <div class="row"> 
+                        <div class="col-md-3 dash-card dash-stat">
+                            <div class="flex d-row space-items">
+                                <div>
+                                    <span>Total Reports</span>
+                                    <h3>{{numberedStats.allReports}}</h3>
+                                </div>
+                                <div>
+                                    <span class="dash-icon fa fa-newspaper-o"></span>
+                                </div>
+                            </div>                               
+                        </div>
+                        <div class="col-md-3 dash-card dash-stat">
+                            <div class="flex d-row space-items">
+                                <div>
+                                    <span>Pending Reports</span>
+                                    <h3>{{numberedStats.pendingReports}}</h3>
+                                </div>
+                                <div>
+                                    <span class="dash-icon fa fa-newspaper-o"></span>
+                                </div>
+                            </div>                               
+                        </div>
+                        <div class="col-md-3 dash-card dash-stat">
+                            <div class="flex d-row space-items">
+                                <div>
+                                    <span>Investigative Reports</span>
+                                    <h3>{{numberedStats.reportsOnInvestigations}}</h3>
+                                </div>
+                                <div>
+                                    <span class="dash-icon fa fa-newspaper-o"></span>
+                                </div>
+                            </div>                               
+                        </div>
+                        <div class="col-md-3 dash-card dash-stat">
+                            <div class="flex d-row space-items">
+                                <div>
+                                    <span>Closed  Reports</span>
+                                    <h3>{{numberedStats.closedReports}}</h3>
+                                </div>
+                                <div>
+                                    <span class="dash-icon fa fa-newspaper-o"></span>
+                                </div>
+                            </div>                               
+                        </div>
+                        <div class="col-md-3 dash-card dash-stat">
+                            <div class="flex d-row space-items">
+                                <div>
+                                    <span>Whistlers</span>
+                                    <h3>{{numberedStats.numberOfClients}}</h3>
+                                </div>
+                                <div>
+                                    <span class="dash-icon bi bi-people-fill"></span>
+                                </div>
+                            </div>                               
+                        </div>
+                    </div>
+                    <br> <br>
+                    <div class="row space-items">
+                        <div class="col-md-7 dash-card">
+                            <canvas class="w100" id="daysCount">
+
+                            </canvas>
+                        </div>
+                        <div class="col-md-4 dash-card">
+                            <div class="search-bar-container">
+                                <div class="search-bar">
+                                    <input type="text" placeholder="Search report">
+                                    <button>
+                                        <span class="fa fa-search"></span>
+                                    </button>
+                                </div>
+                                <div class="search-results hidden">                
+                                </div>
+                            </div>
+                            
+                            <div>
+                                {{#each reports}}
+                                <div class="dash-report">
+                                    <div class="w100 flex d-row">
+                                        <h5><a class="heading" href="/a/view?code={{code}}"></a>{{code}}</h5>
+                                         {{#if (equal status "pending")}}
+                                            <div class="s-pill pill-danger">
+                                                pending
+                                            </div>
+                                        {{else}}
+                                            {{#if (equal status "investigations")}}
+                                                <div class="s-pill pill-warning">
+                                                    investigations
+                                                </div>
+                                            {{else}}
+                                                <div class="s-pill pill-success">
+                                                    closed
+                                                </div>
+                                            {{/if}}
+                                        {{/if}}
+                                    </div>
+                                    <p>{{title}}</p>
+                                    <p class="gray-text">{{createdAt}}</p>
+                                </div>      
+                                {{/each}}                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/vendor/bootstrap/js/bootstrap.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
+    <script src="/js/getACookies.js"></script>
+    <script src="/js/chart.js"></script>
+    <script src="/js/handleSearch.js"></script>
+
+    <script>
+
+        const data = {
+        labels: [{{#each reportsDates.reportDates}}{{#if @first}}"{{this}}"{{else}}, "{{this}}"{{/if}}{{/each}}],
+        datasets: [
+            {
+                label: 'Number of Reports',
+                data: [{{reportsDates.reportCounts}}],
+                borderColor: "#0B5238",
+                backgroundColor: "#91d9bf",
+                borderWidth: 2,
+                borderRadius: 5,
+                borderSkipped: false,
+            }
+        ]
+        };
+        const config = {
+            type: 'bar',
+            data: data,
+            options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                position: 'top',
+                },
+                title: {
+                display: true,
+                text: 'Previouse Reports'
+                }
+                }
+            },
+        };
+        
+        let myChart = new Chart(
+            document.getElementById('daysCount'),
+            config
+        );
+    </script>
+</body>
+</html>

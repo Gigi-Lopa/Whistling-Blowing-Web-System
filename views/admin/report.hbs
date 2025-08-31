@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{report.code}}</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/vendor/aos/aos.css">
+    <script src="/vendor/jquery/jquery.js"></script>
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="main">
+        <div class="side-bar">
+            <div class="bar-hd-con">
+                <div class="bar-hd">
+                    <h4>Admin</h4>
+                    <h4>Platform</h4>
+                </div>
+            </div>
+            <div class="bar-body">
+                <nav>
+                    <ul>
+                        <li><span class="nav-icon fa fa-dashboard"></span><a href="/a/dashboard">Dashboard</a></li>
+                        <li class="active"><span class="nav-icon fa fa-newspaper-o"></span><a href="/a/reports">Reports</a></li>
+                        <li><span class="nav-icon fa fa-sign-out"></span><a href="/">Log out</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="report">
+                <div class="container">
+                    <div class="report-header">
+                        <h6 class="heading" style="margin-bottom: unset;">
+                            {{#if report.isAnun}}
+                                Anonymous
+                            {{else}}
+                                {{report.name}}
+                            {{/if}}
+                        </h6>
+                        <p class="code-bg">{{report.code}}</p>
+                        {{#if (equal report.status "pending")}}
+                            <div class="s-pill pill-danger">
+                                pending
+                            </div>
+                        {{else}}
+                            {{#if (equal report.status "investigation")}}
+                                <div class="s-pill pill-warning">
+                                    investigations
+                                </div>
+                            {{else}}
+                                <div class="s-pill pill-success">
+                                    closed
+                                </div>
+                            {{/if}}
+                        {{/if}}
+                    </div>
+                    <div class="report-body w100">
+                        <div class="flex d-row space-items">
+                            <div class="col-md-6">
+                                <div class="flex d-row">
+                                    <h5 class="heading" style="margin-right: 15px;margin-top:5px">Attachments</h5>
+                                      {{#if (equal report.attachment_type "text")}}
+                                        <div class="att-card txt">
+                                            <span class="bi bi-input-cursor-text"></span> Text
+                                        </div>
+                                    {{else}}
+                                        {{#if (equal report.attachment_type "media")}}
+                                        <div class="att-card med">
+                                            <span class="bi bi-youtube"></span> Media
+                                        </div>
+                                        {{else}}
+                                            <div class="att-card aud">
+                                                <span class="bi bi-speaker-fill"></span> Audio
+                                            </div>
+                                        {{/if}}
+                                    {{/if}}
+                                </div>
+                                <div class="attchments">
+                                    <div class="flex w100 d-col hidden" id="mediaContainer">
+                                    </div>
+                                    <div class="flex w100 d-col center-items" style="height: 50vh;">
+                                        {{#if (equal report.attachment_type "audio")}}
+                                            <audio controls autoplay>
+                                                <source src="/stream/{{report.attachments}}" type="audio/ogg">
+                                                Your browser does not support the audio element.
+                                            </audio>
+                                        {{else}}
+                                            {{#if (equal report.attachment_type "text")}}
+                                                <div class="no-media">
+                                                    <span class="bi bi-layers-half"></span>
+                                                </div>
+                                            {{/if}}
+                                        {{/if}}
+                                    </div>
+                                  
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="report-content">
+                                    <h5 class="heading">{{report.title}}</h5>
+                                    <p>{{report.description}}</p>
+                                    <br>
+                                    <div class="w100 flex d-row space-items">
+                                        <div class="flex d-col">
+                                            <b>Department</b>
+                                            <p>{{report.department}}</p>
+                                        </div>
+                                        <div class="flex d-col">
+                                            <b>Category</b>
+                                            <p>{{report.category}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="w100 flex d-col">
+                                        <b>Location</b>
+                                        <p>{{report.location}}</p>
+                                    </div>
+                                    <div class="w100 flex d-row">
+                                        <div class="flex d-col">
+                                            <b>Incident Date & Time</b>
+                                            <div class="w100 flex d-row">
+                                            <p style="margin-right: 15px;">{{report.date}}</p>
+                                            <p>{{report.time}}</p>
+                                            </div>
+                                        </div>
+                                    </div>  
+                                    <div class="flex d-row w100" style="justify-content: end;">
+                                      <!-- Example single danger button -->
+                                        <div class="btn-group" style="margin-right: 15px;">
+                                            <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                                                Change Report Status
+                                            </button>
+                                            <div class="dropdown-menu">
+                                                <a class="dropdown-item" onclick="handleChangeState('pending', '{{report.code}}')">Pending</a>
+                                                <div class="dropdown-divider"></div>
+                                                <a class="dropdown-item" onclick="handleChangeState('investigation', '{{report.code}}')">investigation</a>
+                                                <div class="dropdown-divider"></div>
+                                                <a class="dropdown-item" onclick="handleChangeState('closed','{{report.code}}')">Closed</a>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-outline-danger " onclick="openDeleteModal('{{report.code}}', 'report');">Delete</button>
+                                    </div>
+                                    <br>
+
+                                    <h6 class="heading">Add comment</h6>
+                                    <div class="inputBox">
+                                        <textarea type="text" name="comment" rows="10" id="comment" required= "true"></textarea>
+                                        <span>Comment</span>
+                                    </div>
+                                    <div class="alert alert-success hidden" id="alert-comment">
+                                        Comment Saved
+                                    </div>
+                                    <div class="alert alert-danger hidden" id="alert-comment-err">
+                                        An error occured.
+                                    </div>
+                                    <div class="flex d-row w100" style="justify-content: end;">    
+                                        <button type="button" class="btn btn-success " onclick="saveComment('{{report.code}}');" id="saveComment">Save</button>
+                                    </div>
+                                    <br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay flex center-items hidden" id="delete-modal">
+            <div class="overlay-content" style="width:35%">
+                <h5 class="heading text-center">Delete report</h5>
+                <p class="text-center">Warning all information will be deleted permanently</p>
+
+                <br><br>
+                <div class="flex d-row w100" style="justify-content: end;">
+                    <button type="submit" class=" btn btn-danger" style="margin-right: 15px;" id="modal-delete">Delete</button>
+                    <button type="button" class="btn btn-outline-success " id="modal-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+         <div class="overlay flex center-items hidden" id="status-modal">
+            <div class="overlay-content" style="width:35%">
+                <h5 class="heading text-center">Change Report status</h5>
+                <p class="text-center">You are about to change report status. Are sure?</p>
+
+                <br><br>
+                <div class="flex d-row w100" style="justify-content: end;">
+                    <button type="submit" class=" btn btn-success" style="margin-right: 15px;" id="change-status">Change status</button>
+                    <button type="button" class="btn btn-outline-danger " id="modal-cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let attachment_type = "{{report.attachment_type}}"
+        let attachments = [{{#each report.attachments}}{{#if @first}}"{{this}}"{{else}}, "{{this}}"{{/if}}{{/each}}]
+
+        let mediaContainer =  document.querySelector("#mediaContainer")
+        mediaContainer.classList.remove("hidden")
+
+        if(attachment_type === "media"){
+            attachments.forEach(file=>{
+                let fileExtension = file.split(".")[1]
+                if(fileExtension === "mp4" || fileExtension === "mkv"){
+                    $(mediaContainer).append(`
+                        <video src="/stream/${file}" controls class="video-player"></video>
+                    `)
+                }else{
+                    $(mediaContainer).append(`
+                        <img src="/stream/${file}" alt="${file}" class = "img-fluid">
+                    `)
+                }
+            })
+        }
+
+    </script>
+    <script src="/js/popper.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
+    <script src="/js/getACookies.js"></script>  
+    <script src="/js/adminInformation.js"></script>
+    <script src="/js/getAttachements.js"></script>
+
+</body>
+</html>

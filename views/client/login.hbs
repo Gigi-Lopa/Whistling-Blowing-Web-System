@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/vendor/aos/aos.css">
+    <script src="/vendor/jquery/jquery.js"></script>
+    <link rel="stylesheet" href="/css/font-awesome.css">
+    <link rel="stylesheet" href="/css/main.css">
+
+</head>
+<body>
+    <div class="cr-main flex d-col center-items"    >
+        <div class="cr-fm-con">
+            <h4 class="heading text-center">LOGIN</h4>
+            <p class="text-center">Login as a whistle blower</p>
+            <br>
+            <form action="" id="login-form">
+               <div class="inputBox">
+                    <input type="email" name="email" required= "true">
+                    <span>Email</span>
+                </div>
+                <div class="inputBox">
+                    <input required="true" type="password" name="password">
+                    <span>Password</span>
+                </div>
+                <div class="alert alert-danger hidden" role="alert" id="ac">
+                    Error has Occured
+                </div>  
+                <div class="alert alert-danger hidden" role="alert" id="ic">
+                    Invalid account.
+                </div>  
+                <a href="/c/signin">Create Account?</a>
+                <div class="w100 flex d-row center-items">
+                    <button class="wb-btn btn-lg primary-color tertiary-text w100">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/vendor/bootstrap/js/bootstrap.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
+    <script src="/js/portal_access.js"></script>
+</body>
+</html>
